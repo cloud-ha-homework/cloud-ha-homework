@@ -1,0 +1,16 @@
+#cloud-config
+users:
+  - name: battle
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${jsonencode(ssh_public_key)}
+
+ssh_pwauth: false
+package_update: true
+packages:
+  - nginx
+runcmd:
+  - [systemctl, enable, --now, nginx]
